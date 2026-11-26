@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Лукман» · сценарий и раскадровка</title>
+<meta name="description" content="Два варианта сценария рекламного ролика «Лукман»: продукты из козьего и буйволиного молока. 30 с и 15 с, джингл.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1c140c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CCK Media">
+<meta property="og:title" content="«Лукман» · два варианта сценария">
+<meta property="og:description" content="Продукты из козьего и буйволиного молока со своей фермы. Семья, польза, джингл «Если ты гурман — выбирай «Лукман»!». 30 и 15 секунд.">
+<meta property="og:image" content="https://cckmedia-film.github.io/lukman/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://cckmedia-film.github.io/lukman/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23110e1f'/%3E%3Crect x='10' y='18' width='44' height='28' rx='4' fill='none' stroke='%23a28bff' stroke-width='4'/%3E%3Cpath d='M28 25v14l12-7z' fill='%233fd6a0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+.topnav{font:12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding-block:16px 0}
+.topnav a{color:var(--muted);text-decoration:none}
+.topnav a:hover{color:var(--violet)}
+a.btn{text-decoration:none;display:inline-block}
+
+/* Layout: one narrow reading column — animatic player, script, then scene cards; sticky control bar; brand violet + emerald from the clinic packshot */
+:root{
+  --bg:#f8f4ec; --surface:#fffdf8; --fg:#2a1d12; --muted:#76624f; --line:#eadfcd;
+  --violet:#a4532c; --violet-soft:#f6e6d8; --emerald:#6b7b2c;
+  --ai:#6b7b2c; --ai-soft:#eef0dc; --live:#a4532c; --live-soft:#f6e6d8;
+  --stage:#140e08; --arrow-obj:#ff3b3b; --arrow-cam:#ffd23f; --on-stage:#ffffff;
+  --f-display:"Unbounded","Manrope",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c140c; --surface:#261b11; --fg:#f4ebdd; --muted:#bba68c; --line:#3d2e1f;
+  --violet:#e39563; --violet-soft:#3a2416; --emerald:#b7c46a;
+  --ai:#b7c46a; --ai-soft:#2c3014; --live:#e39563; --live-soft:#3a2416; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c140c; --surface:#261b11; --fg:#f4ebdd; --muted:#bba68c; --line:#3d2e1f;
+  --violet:#e39563; --violet-soft:#3a2416; --emerald:#b7c46a;
+  --ai:#b7c46a; --ai-soft:#2c3014; --live:#e39563; --live-soft:#3a2416; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{padding-block:44px 24px;text-align:center}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,5vw,42px);line-height:1.12;margin:12px 0 14px;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:500;font-size:18px;margin:0}
+.meta{font-family:var(--f-mono);font-size:13px;color:var(--muted);display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.meta b{color:var(--fg)}
+.lead{color:var(--muted);max-width:60ch;margin:14px auto 0}
+.vers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:680px;margin:20px auto 0;align-items:center}
+.vers button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px}
+.vers button b{font:500 14px var(--f-display)}
+.vers button span{font-size:13px;color:var(--muted)}
+.vers button[aria-pressed="true"]{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet) inset}
+.vers .ver-main{position:relative;border:2px solid var(--emerald);background:linear-gradient(135deg,var(--violet-soft),var(--surface) 70%);padding:14px 16px;animation:verglow 2.4s ease-in-out infinite}
+.vers .ver-main b{font-size:17px;color:var(--fg)}
+.vers .ver-main span{color:var(--fg);opacity:.8}
+.ver-badge{align-self:flex-start;font:600 11px/1 var(--f-mono);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--emerald);padding:5px 8px;border-radius:999px;margin-bottom:4px}
+@keyframes verglow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--emerald) 0%,transparent),0 0 6px color-mix(in srgb,var(--emerald) 25%,transparent)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--emerald) 22%,transparent),0 0 18px color-mix(in srgb,var(--emerald) 45%,transparent)}}
+.vers .ver-alt{background:transparent;border:1px dashed var(--line);opacity:.55;filter:grayscale(1);padding:10px 12px}
+.vers .ver-alt b{font-size:13px;color:var(--muted)}
+.vers .ver-alt span{font-size:12px}
+.vers .ver-alt:hover{opacity:.8}
+.vers .ver-alt[aria-pressed="true"]{opacity:.85;border-style:solid;border-color:var(--muted)}
+.vers .ver-main[aria-pressed="false"]{animation-duration:1.4s}
+@media (prefers-reduced-motion:reduce){.vers button[aria-pressed="true"]{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet) inset}
+.vers .ver-main{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--emerald) 30%,transparent)}}
+@media (max-width:560px){.vers{grid-template-columns:1fr}}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pill,.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 16px;font:500 14px var(--f-body);cursor:pointer}
+.pill[aria-expanded="true"]{border-color:var(--violet);color:var(--violet)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:var(--surface)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0 0;text-align:left}
+.panel h3{font-family:var(--f-display);font-size:15px;font-weight:500;margin:18px 0 6px}
+.panel h3:first-child{margin-top:0}
+.panel p,.panel li{margin:4px 0}
+.panel ul{padding-left:20px;margin:4px 0}
+.charrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.charrow img{border-radius:10px;width:100%;display:block}
+@media (max-width:640px){.charrow{grid-template-columns:1fr}}
+table.tc{width:100%;border-collapse:collapse;font-size:14px}
+table.tc td,table.tc th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tc th{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.tcwrap{overflow-x:auto}
+
+/* animatic */
+.anim{padding-block:8px 48px}
+.anim-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.anim-head .hint{font-size:13px;color:var(--muted)}
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--stage);border-radius:14px;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.stage .camlabel{display:none}
+.stage svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:10px 12px;font:600 12px var(--f-mono);color:var(--on-stage);background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+.hud .tag{font-weight:400}
+.sub{position:absolute;left:8%;right:8%;bottom:7%;text-align:center;color:var(--on-stage);font:italic 500 clamp(13px,2.2vw,20px)/1.35 var(--f-body);text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ctrl .time{font:13px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.strip{display:flex;gap:3px;margin-top:10px;height:34px}
+.strip button{flex:var(--d) 1 0;min-width:0;border:0;border-radius:4px;cursor:pointer;font:10px var(--f-mono);color:var(--surface);padding:0;overflow:hidden;white-space:nowrap}
+.strip button.ai{background:var(--ai)}
+.strip button.live{background:var(--live)}
+.strip button.cur{outline:2px solid var(--fg);outline-offset:1px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.legend .cam::before{background:repeating-linear-gradient(90deg,var(--arrow-cam) 0 5px,transparent 5px 8px)}
+
+/* sticky bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-block:1px solid var(--line)}
+.bar .wrap{padding-block:12px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:var(--bg);flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);font:500 13px var(--f-mono);padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--violet);color:var(--surface)}
+.progress{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;color:var(--muted);flex:1;min-width:200px}
+.progress b{color:var(--fg)}
+.track{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--emerald);width:0;transition:width .3s}
+.search{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:11px 14px;font:15px var(--f-body)}
+
+/* script */
+details.script{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+details.script summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;align-items:center;gap:12px}
+details.script summary::-webkit-details-marker{display:none}
+details.script summary .chev{transition:transform .2s;color:var(--violet);font-size:14px}
+details.script[open] summary .chev{transform:rotate(90deg)}
+details.script summary small{color:var(--muted);font:12px var(--f-mono);margin-left:auto}
+.screen{padding:4px 24px 24px;max-width:68ch;margin:0 auto;font-size:15.5px}
+.screen .scene{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin:22px 0 6px}
+.screen p{margin:6px 0}
+.screen .vo{margin:8px 0 8px 2.2em;font-style:italic}
+.screen .vo b{font-style:normal;font:600 11px var(--f-mono);letter-spacing:.08em;color:var(--muted);display:block}
+.screen .ins{border-left:2px dashed var(--muted);padding-left:12px}
+.screen .ins-note{font:11px var(--f-mono);color:var(--muted)}
+
+/* cards */
+main{padding-block:20px 60px;display:flex;flex-direction:column;gap:16px}
+.count{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card.done{border-color:var(--emerald)}
+.card.insert{border-style:dashed}
+.chead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.num{font-family:var(--f-display);font-weight:700;font-size:17px;min-width:2.4em}
+.tc-badge{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;padding:3px 9px;border-radius:999px}
+.tag.ai{background:var(--ai-soft);color:var(--ai)}
+.tag.live{background:var(--live-soft);color:var(--live)}
+.tag.ins{border:1px dashed var(--muted);color:var(--muted)}
+.tag.done{background:var(--emerald);color:var(--surface)}
+.dur{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.sp{flex:1}
+.icon-btn[aria-pressed="false"].arr,#tog-arrows-all[aria-pressed="false"]{opacity:.6}
+.icon-btn{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:10px;height:36px;min-width:36px;padding:0 10px;font:13px var(--f-mono);cursor:pointer;display:grid;place-items:center}
+.card.done .chk{background:var(--emerald);border-color:var(--emerald);color:var(--surface)}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.cbody figure{margin:0;background:var(--stage);position:relative;align-self:start}
+.cbody figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cbody figure video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cbody figure .vlink{position:absolute;right:8px;bottom:8px;font:600 12px var(--f-mono);color:#fff;background:rgba(0,0,0,.6);padding:5px 9px;border-radius:999px;text-decoration:none}
+.tag.vid{background:var(--emerald);color:#fff}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.cbody figure svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fields{padding:14px 18px;display:flex;flex-direction:column;gap:9px;min-width:0;margin:0}
+.f{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;font-size:14px}
+.f dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.f dd{margin:0}
+.f.vo dd{font-style:italic;font-size:15px}
+.f.title dd{color:var(--violet);font-weight:700}
+.f.move dd{font-weight:500}
+@media (max-width:720px){.cbody{grid-template-columns:1fr}}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{color:var(--muted);font-size:13px;padding-block:0 40px}
+@media (prefers-reduced-motion:reduce){.track i,details.script summary .chev{transition:none}}
+</style>
+</head>
+<body>
+<nav class="wrap topnav"><a href="/">CCK Media · film</a></nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">«Лукман» · продукты из козьего и буйволиного молока · сценарий и раскадровка</div>
+  <h1>Ролик «Лукман»: <span id="h-name">«Кормилец»</span></h1>
+  <div class="meta"><span>⏱ <b id="m-dur">0:15</b></span><span><b id="m-scenes">7</b> сцен</span><span>формат <b>16:9</b></span><span>ТВ · сайт · соцсети</span></div>
+  <div class="vers" role="group" aria-label="Вариант сценария">
+    <button data-ver="A" aria-pressed="true"><b>Вариант A · «Кормилец»</b><span>Ферма Лукмана в горах → завтрак трёх поколений на веранде</span></button>
+    <button data-ver="B" aria-pressed="false"><b>Вариант B · «Мм-м!»</b><span>Городская семья: каждое «мм» переносит на ферму и складывается в джингл</span></button>
+  </div>
+  <p class="lead">Два варианта на выбор. Основная версия 30 секунд, адаптация 15 секунд — это те же кадры без вставок, без перестановок. В обоих вариантах один джингл на 5 секунд. Сначала прочитайте сценарий, дальше идут кадры с описаниями, в конце — аниматик.</p>
+  <div class="pills">
+    <button class="pill" id="b-intro" aria-expanded="false" aria-controls="p-intro">▸ Вводные</button>
+    <button class="pill" id="b-hero" aria-expanded="false" aria-controls="p-hero">▸ Герой и джингл</button>
+    <button class="pill" id="b-timing" aria-expanded="false" aria-controls="p-timing">🕐 Тайминг</button>
+  </div>
+  <section class="panel" id="p-intro" hidden>
+    <h3>Идея</h3>
+    <p id="idea"></p>
+    <h3>Задача ролика</h3>
+    <ul>
+      <li><b>Семейные ценности:</b> три поколения за одним столом, дети в главной роли.</li>
+      <li><b>Здоровый продукт:</b> козье молоко — лёгкое, буйволиное — густое и сытное.</li>
+      <li><b>Качество и своё сырьё:</b> ферма в горах, своё стадо, путь от фермы до стола показан в кадре.</li>
+    </ul>
+    <h3>Как 30 превращаются в 15</h3>
+    <ul>
+      <li>Кадры без «+» — «хребет»: они монтируются сами по себе, это и есть версия 15 секунд.</li>
+      <li>Вставки «+» по 2,5 с стоят между ними. Убираем вставки — и все стыки хребта остаются рабочими.</li>
+      <li>Джингл (5 с) и пэкшот одинаковые в обеих версиях.</li>
+    </ul>
+    <h3>Картинка (референсы — оператор Алексей Андреев)</h3>
+    <ul>
+      <li>Тёплый контровой свет, низкий ключ, дымка в воздухе; палитра охра, терракота, олива.</li>
+      <li>Продукт крупно на первом плане, люди за ним; макро струй, ложки в мацони, крошки брынзы.</li>
+      <li>Живые «соседские» лица, смех, семья за столом сверху — как в «Алексеевском» и «Селе Зелёном».</li>
+    </ul>
+    <h3>Съёмка и ИИ</h3>
+    <ul>
+      <li><b>Съёмка</b> — люди, продукт, кухня и веранда.</li>
+      <li><b>ИИ (Seedance)</b> — горы, ферма с высоты, козы и буйволицы, пэкшот на фоне гор. Можно заменить съёмкой на реальной ферме.</li>
+    </ul>
+  </section>
+  <section class="panel" id="p-hero" hidden>
+    <h3>Лукман, 45 лет</h3>
+    <p>Хозяин фермы и глава большой семьи. Тёплый, уверенный, похож на доброго соседа, который всегда угостит. Лёгкая южная внешность: смуглая кожа, тёплая улыбка, морщинки у глаз. Одежда — лён и хлопок: олива, терракота, охра. Он не продаёт, он угощает.</p>
+    <h3>Джингл · 5 секунд</h3>
+    <ul>
+      <li><b>0,0–1,5</b> — «Мм-м-м…»: тёплое мычание удовольствия хором (мужской, женский, детский голос).</li>
+      <li><b>1,5–2,3</b> — «Лук-ман!»: две ноты, звонко.</li>
+      <li><b>2,3–5,0</b> — «Если ты гурман — выбирай «Лукман»!»: финальная нота держится под логотипом.</li>
+    </ul>
+    <p>Мнемоника по принципу «Ммм… Данон»: одна мелодия для ТВ, радио и соцсетей. Сначала «мм» звучит у героев в кадре, потом превращается в джингл.</p>
+  </section>
+  <section class="panel" id="p-timing" hidden>
+    <div class="tcwrap"><table class="tc"><thead><tr><th>№</th><th>Время</th><th>Тип</th><th>Движение</th><th>Голос</th></tr></thead><tbody id="tc-body"></tbody></table></div>
+  </section>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="row">
+      <div class="seg" role="group" aria-label="Версия ролика">
+        <button id="v30" aria-pressed="true">30 сек · основная</button>
+        <button id="v15" aria-pressed="false">15 сек · адаптация</button>
+      </div>
+      <div class="seg" role="group" aria-label="Тип кадров">
+        <button data-f="all" aria-pressed="true">Все</button>
+        <button data-f="live" aria-pressed="false">Съёмка</button>
+        <button data-f="ai" aria-pressed="false">ИИ</button>
+      </div>
+      <button class="icon-btn" id="tog-arrows-all" aria-pressed="true" title="Показать или скрыть стрелки движения на всех кадрах">↗ Стрелки: вкл</button>
+      <div class="progress"><span>✓ <b id="p-done">0</b> из <b id="p-total">0</b> снято</span><div class="track"><i id="p-bar"></i></div></div>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Поиск по словам и фразам…" aria-label="Поиск по сценарию">
+  </div>
+</div>
+
+<main class="wrap">
+  <details class="script" id="script">
+    <summary><span class="chev">▶</span><h2>Сценарий текстом</h2><small id="script-ver">версия 15 с</small></summary>
+    <div class="screen" id="screen"></div>
+  </details>
+  <div id="list" style="display:flex;flex-direction:column;gap:16px"></div>
+</main>
+<section class="anim wrap" aria-label="Аниматик">
+  <div class="anim-head">
+    <h2>Аниматик</h2>
+    <span class="hint">Кадры идут в реальном хронометраже, камера двигается так, как задумано. Стрелки показывают движение.</span>
+  </div>
+  <div class="stage" id="stage">
+    <img id="st-img" src="img/S1.jpg" alt="Текущий кадр аниматика">
+    <video id="st-vid" src="video/lecture_15.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+    <svg class="arrows" id="st-arrows" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="hud"><span id="st-id">S1</span><span id="st-tc">0:00.0</span><span class="tag" id="st-type">ИИ</span><span id="st-move" style="font-weight:400;opacity:.9"></span></div>
+    <div class="sub" id="st-sub"></div>
+  </div>
+  <div class="ctrl">
+    <button class="btn primary" id="play">▶ Смотреть</button>
+    <button class="btn" id="restart">↺ С начала</button>
+    <button class="btn" id="tog-arrows" aria-pressed="true">Стрелки: вкл</button>
+    
+    <span class="time" id="st-time">0:00.0 / 0:15.0</span>
+  </div>
+  <div class="strip" id="strip" aria-label="Кадры по времени"></div>
+  <div class="legend"><span style="--c:var(--arrow-obj)">движение объекта</span><span class="cam">движение камеры</span><span style="--c:var(--ai)">ИИ</span><span style="--c:var(--live)">съёмка</span></div>
+</section>
+<footer class="wrap">CCK Media · cckmedia-film.github.io<br>Кадры раскадровки генерируются в Nano Banana (Syntx), 16:9. Пока на месте кадров — карточки-заглушки с описанием.</footer>
+
+<script>
+/* cam: push | pull | panR | panL | tiltU | tiltD | drone | static
+   arrows: [x1,y1,x2,y2,label] in % of frame */
+const SHOTS_A=[
+{
+"id": "A1",
+"spine": true,
+"dur": 2.0,
+"type": "ai",
+"loc": "Горная ферма, рассвет",
+"cam": "tiltD",
+"move": "Дрон медленно опускается к дому. Лукман выходит с подойником, за ним бегут козлята.",
+"arrows": [
+[
+62,
+70,
+48,
+78,
+"Лукман с подойником"
+],
+[
+70,
+82,
+56,
+88,
+"козлята"
+]
+],
+"video": "Рассвет, горы в дымке, ферма у подножия. Лукман выходит из дома, за ним бегут козлята.",
+"lens": "Общий, дрон",
+"sound": "Колокольчики коз, петух",
+"vo": "Каждое утро…",
+"cut": "Общий → козлята → деталь струи (по действию «доит»)",
+"img": "A1"
+},
+{
+"id": "+A2",
+"spine": false,
+"dur": 2.5,
+"type": "live",
+"loc": "Ферма, загон",
+"cam": "panR",
+"move": "Плавный проход сбоку. Лукман гладит козу, она тянется мордой к его ладони.",
+"arrows": [
+[
+40,
+50,
+52,
+46,
+"коза тянется"
+]
+],
+"video": "Средний. Контровое солнце, пар дыхания, тёплые руки Лукмана на шее козы.",
+"lens": "Средний, 50 мм",
+"sound": "Блеяние, шорох соломы",
+"vo": "…наша ферма просыпается раньше всех.",
+"cut": "Рука → струя молока",
+"img": "pA2"
+},
+{
+"id": "A3",
+"spine": true,
+"dur": 1.5,
+"type": "live",
+"loc": "Ферма, хлев",
+"cam": "static",
+"move": "Рапид. Струя молока бьёт в подойник, капли и пар в контровом свете.",
+"arrows": [
+[
+50,
+20,
+50,
+70,
+"струя"
+]
+],
+"video": "Макро: струя молока в подойник, золотой контровой свет, пар.",
+"lens": "Макро, рапид",
+"sound": "Звон струи о металл",
+"vo": "",
+"cut": "Струя → струя (match cut на стол)",
+"img": "A3"
+},
+{
+"id": "+A4",
+"spine": false,
+"dur": 2.5,
+"type": "ai",
+"loc": "Горная река",
+"cam": "panL",
+"move": "Длинный объектив, слежение. Буйволицы выходят из реки, брызги в лучах. Лукман несёт бидоны по мостку.",
+"arrows": [
+[
+70,
+60,
+50,
+62,
+"буйволицы"
+],
+[
+30,
+40,
+20,
+40,
+"Лукман с бидонами"
+]
+],
+"video": "Общий. Буйволицы выходят из горной реки, утренняя дымка, брызги в солнце.",
+"lens": "Общий, длинный объектив",
+"sound": "Плеск воды",
+"vo": "Козье — лёгкое. Буйволиное — густое.",
+"cut": "Река → стол",
+"img": "pA4"
+},
+{
+"id": "A5",
+"spine": true,
+"dur": 1.2,
+"type": "live",
+"loc": "Веранда дома, семейный стол",
+"cam": "static",
+"move": "Тот же ракурс струи, что в A3: молочная струя йогурта льётся в стакан на семейном столе.",
+"arrows": [
+[
+50,
+15,
+50,
+62,
+"йогурт в стакан"
+]
+],
+"video": "Деталь: струя питьевого козьего йогурта «Лукман» в стакан, на заднем плане размыто семья.",
+"lens": "Деталь",
+"sound": "Струя",
+"vo": "С нашей фермы — к вашему столу.",
+"cut": "Стакан → внучка пьёт",
+"img": "A5"
+},
+{
+"id": "A6",
+"spine": true,
+"dur": 1.5,
+"type": "live",
+"loc": "Веранда",
+"cam": "push",
+"move": "Камера на уровне стола, продукт на переднем плане. Внучка пьёт йогурт, белые «усы», хитро улыбается деду.",
+"arrows": [
+[
+46,
+60,
+46,
+46,
+"пьёт"
+]
+],
+"video": "Крупно: девочка 6 лет с йогуртовыми «усами», бутылка «Лукман» на переднем плане.",
+"lens": "Крупный, 35 мм",
+"sound": "Смешок",
+"vo": "",
+"cut": "Улыбка → ложка в мацони",
+"img": "A6"
+},
+{
+"id": "+A7",
+"spine": false,
+"dur": 2.5,
+"type": "live",
+"loc": "Веранда",
+"cam": "tiltD",
+"move": "Робо-рука сверху: ложка стоит в густом мацони, мама поливает его мёдом.",
+"arrows": [
+[
+60,
+20,
+52,
+48,
+"мёд"
+]
+],
+"video": "Деталь: пиала мацони из буйволиного молока, ложка стоит, тягучий мёд, этикетка банки рядом.",
+"lens": "Деталь сверху",
+"sound": "Тягучий мёд",
+"vo": "",
+"cut": "Ложка → Лукман пробует",
+"img": "pA7"
+},
+{
+"id": "A8",
+"spine": true,
+"dur": 1.3,
+"type": "live",
+"loc": "Веранда",
+"cam": "push",
+"move": "Медленный наезд. Лукман пробует мацони и закрывает глаза от удовольствия.",
+"arrows": [
+[
+50,
+70,
+50,
+56,
+"ложка ко рту"
+]
+],
+"video": "Крупно: Лукман, морщинки у глаз, «Мм-м» — первая нота джингла.",
+"lens": "Крупный, 85 мм",
+"sound": "«Мм-м» (первая нота джингла)",
+"vo": "",
+"cut": "«Мм» → брынза",
+"img": "A8"
+},
+{
+"id": "+A9",
+"spine": false,
+"dur": 2.5,
+"type": "live",
+"loc": "Веранда",
+"cam": "static",
+"move": "Рапид. Бабушка режет брынзу, она крошится; масло тает на горячем лаваше.",
+"arrows": [
+[
+40,
+30,
+40,
+60,
+"нож"
+]
+],
+"video": "Макро: брынза крошится под ножом, контровой свет, масло тает на лаваше.",
+"lens": "Макро, рапид",
+"sound": "Хруст лаваша",
+"vo": "",
+"cut": "Брынза → внук тянется",
+"img": "pA9"
+},
+{
+"id": "+A10",
+"spine": false,
+"dur": 2.5,
+"type": "live",
+"loc": "Веранда",
+"cam": "static",
+"move": "Статика. Внук тянется к брынзе, Лукман шутливо отодвигает тарелку, потом отдаёт самый большой кусок.",
+"arrows": [
+[
+30,
+60,
+48,
+58,
+"тянется"
+],
+[
+60,
+56,
+40,
+58,
+"отдаёт"
+]
+],
+"video": "Средний двойной: дед и внук, игра с тарелкой брынзы, смех.",
+"lens": "Средний",
+"sound": "Смех",
+"vo": "",
+"cut": "Смех → общий стол",
+"img": "pA10"
+},
+{
+"id": "A11",
+"spine": true,
+"dur": 2.5,
+"type": "live",
+"loc": "Веранда с видом на горы",
+"cam": "drone",
+"move": "Сверху, медленный поворот над длинным столом. Тарелки передают по кругу.",
+"arrows": [
+[
+30,
+50,
+50,
+40,
+"передают"
+],
+[
+70,
+50,
+50,
+60,
+""
+]
+],
+"video": "Общий сверху: вся семья (три поколения) за длинным столом на веранде, продукты «Лукман», горы.",
+"lens": "Общий сверху",
+"sound": "Голоса семьи",
+"vo": "«Лукман» — кормилец с Юга.",
+"cut": "Стол → тост",
+"img": "A11"
+},
+{
+"id": "+A12",
+"spine": false,
+"dur": 2.5,
+"type": "live",
+"loc": "Веранда",
+"cam": "panR",
+"move": "Полукруг вокруг стола. Лукман поднимает стакан молока, все поднимают свои.",
+"arrows": [
+[
+50,
+60,
+50,
+40,
+"стакан вверх"
+]
+],
+"video": "Средний: Лукман во главе стола поднимает стакан, семья отвечает.",
+"lens": "Средний",
+"sound": "Звон стаканов",
+"vo": "",
+"cut": "Тост → пэкшот",
+"img": "pA12"
+},
+{
+"id": "F",
+"spine": true,
+"dur": 5.0,
+"type": "ai",
+"loc": "Пэкшот",
+"cam": "push",
+"move": "Лёгкий наезд на линейку продуктов на деревянном столе, горы в дымке. Логотип.",
+"arrows": [],
+"title": "Лукман · Если ты гурман — выбирай «Лукман»!",
+"video": "Линейка: козьи йогурты, буйволиное мацони, брынза, масло. Логотип «Лукман».",
+"lens": "Пэкшот",
+"sound": "ДЖИНГЛ «Мм-м… Лук-ман! Если ты гурман — выбирай «Лукман»!»",
+"vo": "",
+"cut": "",
+"img": "F"
+}
+];
+const CAM_NAME={push:"наезд",pull:"отъезд",panR:"панорама вправо",panL:"панорама влево",tiltU:"вверх",tiltD:"опуск",drone:"дрон, поворот",static:"статика",robo:"робо-рука, один дубль"};
+
+/* screenplay text, per shot; inserts only shown in 30 s */
+const SCRIPT_A={"A1": ["НАТ. ГОРНАЯ ФЕРМА — РАССВЕТ", "Горы в дымке. ЛУКМАН (45) выходит из дома с подойником, за ним бегут козлята."], "+A2": ["", "Лукман гладит козу. Она тянется к его ладони."], "A3": ["", "Струя молока бьёт в подойник, пар в золотом свете."], "+A4": ["НАТ. ГОРНАЯ РЕКА — УТРО", "Буйволицы выходят из реки. Лукман несёт бидоны по мостку."], "A5": ["НАТ. ВЕРАНДА ДОМА — УТРО", "Та же белая струя — уже йогурт, льётся в стакан на семейном столе."], "A6": ["", "ВНУЧКА (6) пьёт йогурт, белые «усы», хитро смотрит на деда."], "+A7": ["", "Ложка стоит в густом мацони. МАМА поливает его мёдом."], "A8": ["", "Лукман пробует мацони и закрывает глаза: «Мм-м»."], "+A9": ["", "БАБУШКА режет брынзу, она крошится. Масло тает на горячем лаваше."], "+A10": ["", "ВНУК тянется к брынзе. Лукман шутливо отодвигает тарелку — и отдаёт самый большой кусок."], "A11": ["", "Вся семья за длинным столом на веранде, горы. Тарелки передают по кругу."], "+A12": ["", "Лукман поднимает стакан молока. Вся семья поднимает свои."], "F": ["ПЭКШОТ", "Линейка «Лукман» на деревянном столе, горы в дымке. Звучит джингл."]};
+const SHOTS_B=[
+{
+"id": "B1",
+"spine": true,
+"dur": 2.0,
+"type": "live",
+"loc": "Городская кухня, 7:00",
+"cam": "pull",
+"move": "Камера изнутри холодильника. Мама открывает дверцу: холодный синий свет кухни, тёплый золотой — изнутри.",
+"arrows": [
+[
+30,
+50,
+10,
+50,
+"дверца"
+]
+],
+"video": "Средний: сонная мама в холодном утреннем свете, на полке продукты «Лукман» в тёплом свете.",
+"lens": "Средний, широкий",
+"sound": "Будильник, гул холодильника",
+"vo": "",
+"cut": "Холодильник → рука с бутылкой",
+"img": "B1"
+},
+{
+"id": "B2",
+"spine": true,
+"dur": 1.0,
+"type": "live",
+"loc": "Кухня",
+"cam": "static",
+"move": "Макро. Рука берёт бутылку козьего йогурта, на этикетке коза.",
+"arrows": [
+[
+60,
+70,
+52,
+40,
+"берёт"
+]
+],
+"video": "Деталь: этикетка козьего йогурта «Лукман» крупно.",
+"lens": "Макро",
+"sound": "Щелчок крышки",
+"vo": "",
+"cut": "Коза на этикетке → живая коза (match cut)",
+"img": "B2"
+},
+{
+"id": "B3",
+"spine": true,
+"dur": 2.0,
+"type": "ai",
+"loc": "Горный склон, рассвет",
+"cam": "pull",
+"move": "Робо-рука: отъезд от козы к горам. Коза в той же позе, что на этикетке.",
+"arrows": [
+[
+50,
+50,
+50,
+50,
+""
+]
+],
+"video": "Общий: живая коза на зелёном склоне, дымка, солнце.",
+"lens": "Крупный → общий",
+"sound": "Колокольчик, ветер",
+"vo": "",
+"cut": "Горы → глоток",
+"img": "B3"
+},
+{
+"id": "B4",
+"spine": true,
+"dur": 1.2,
+"type": "live",
+"loc": "Кухня",
+"cam": "push",
+"move": "Уровень стола. Дочка делает глоток: «Мм!», белые «усы».",
+"arrows": [
+[
+46,
+60,
+46,
+46,
+"глоток"
+]
+],
+"video": "Крупно: девочка 8 лет, первая нота «Мм!».",
+"lens": "Крупный",
+"sound": "«Мм!» (нота 1)",
+"vo": "",
+"cut": "«Мм» → ложка мацони",
+"img": "B4"
+},
+{
+"id": "+B5",
+"spine": false,
+"dur": 2.5,
+"type": "live",
+"loc": "Кухня",
+"cam": "tiltD",
+"move": "Робо-рука сверху: папа зачерпывает густое мацони, ложка стоит.",
+"arrows": [
+[
+50,
+30,
+50,
+55,
+"ложка"
+]
+],
+"video": "Деталь: банка мацони из буйволиного молока, этикетка с буйволицей.",
+"lens": "Деталь сверху",
+"sound": "Густой «чпок»",
+"vo": "Козье — лёгкое…",
+"cut": "Банка → буйволица (match cut)",
+"img": "pB5"
+},
+{
+"id": "+B6",
+"spine": false,
+"dur": 2.5,
+"type": "ai",
+"loc": "Горная река",
+"cam": "static",
+"move": "Рапид. Буйволица выходит из реки, брызги в утренних лучах.",
+"arrows": [
+[
+60,
+60,
+40,
+62,
+"выходит из реки"
+]
+],
+"video": "Общий: буйволица в горной реке, дымка.",
+"lens": "Общий, длинный объектив",
+"sound": "Плеск",
+"vo": "…буйволиное — густое.",
+"cut": "Река → папа пробует",
+"img": "pB6"
+},
+{
+"id": "B7",
+"spine": true,
+"dur": 1.2,
+"type": "live",
+"loc": "Кухня",
+"cam": "push",
+"move": "Медленный наезд. Папа пробует мацони, закрывает глаза: «Мм-м!».",
+"arrows": [
+[
+50,
+70,
+50,
+56,
+"ложка ко рту"
+]
+],
+"video": "Крупно: папа, вторая нота «Мм-м!» ниже.",
+"lens": "Крупный",
+"sound": "«Мм-м!» (нота 2)",
+"vo": "",
+"cut": "«Мм» → брынза",
+"img": "B7"
+},
+{
+"id": "+B8",
+"spine": false,
+"dur": 2.5,
+"type": "live",
+"loc": "Кухня",
+"cam": "static",
+"move": "Двойной план. Бабушка режет брынзу, сын тайком утаскивает кусочек: «Мм!».",
+"arrows": [
+[
+30,
+60,
+46,
+56,
+"утаскивает"
+]
+],
+"video": "Средний: бабушка и внук у разделочной доски.",
+"lens": "Средний",
+"sound": "Смешок, «Мм!» (нота 3)",
+"vo": "",
+"cut": "Брынза → масло",
+"img": "pB8"
+},
+{
+"id": "+B9",
+"spine": false,
+"dur": 2.5,
+"type": "live",
+"loc": "Кухня",
+"cam": "static",
+"move": "Рапид. Масло «Лукман» тает на горячем хлебе, контровой свет.",
+"arrows": [
+[
+50,
+40,
+50,
+55,
+"тает"
+]
+],
+"video": "Макро: масло на горячем хлебе, пар.",
+"lens": "Макро, рапид",
+"sound": "Шипение",
+"vo": "Всё — со своей фермы.",
+"cut": "Масло → общий стол",
+"img": "pB9"
+},
+{
+"id": "B10",
+"spine": true,
+"dur": 2.6,
+"type": "live",
+"loc": "Кухня → «фермерский» свет",
+"cam": "drone",
+"move": "Сверху, лёгкий поворот. Семья хором тянет «Мм-м-м…», холодный свет кухни становится тёплым.",
+"arrows": [
+[
+30,
+50,
+50,
+40,
+""
+],
+[
+70,
+50,
+50,
+60,
+""
+]
+],
+"video": "Общий сверху: вся семья за столом, продукты «Лукман».",
+"lens": "Общий сверху",
+"sound": "Аккорд «Мм-м» → джингл",
+"vo": "",
+"cut": "Стол → Лукман / пэкшот",
+"img": "B10"
+},
+{
+"id": "+B11",
+"spine": false,
+"dur": 2.5,
+"type": "ai",
+"loc": "Ферма Лукмана",
+"cam": "static",
+"move": "Статика. Лукман на своей ферме на фоне гор поднимает банку мацони и подмигивает в камеру.",
+"arrows": [
+[
+56,
+60,
+56,
+44,
+"поднимает банку"
+]
+],
+"video": "Средний: Лукман, горы, банка мацони в руке.",
+"lens": "Средний",
+"sound": "",
+"vo": "«Лукман» — кормилец с Юга.",
+"cut": "Подмигивает → дочка смеётся",
+"img": "pB11"
+},
+{
+"id": "+B12",
+"spine": false,
+"dur": 2.5,
+"type": "live",
+"loc": "Кухня",
+"cam": "static",
+"move": "Ручная камера. Дочка с йогуртовыми «усами» смеётся, папа вытирает ей нос салфеткой.",
+"arrows": [
+[
+60,
+50,
+48,
+50,
+"салфетка"
+]
+],
+"video": "Крупно: девочка и папа, смех.",
+"lens": "Крупный",
+"sound": "Смех",
+"vo": "",
+"cut": "Смех → пэкшот",
+"img": "pB12"
+},
+{
+"id": "F",
+"spine": true,
+"dur": 5.0,
+"type": "ai",
+"loc": "Пэкшот",
+"cam": "push",
+"move": "Лёгкий наезд на линейку продуктов на деревянном столе, через окно видны горы. Логотип.",
+"arrows": [],
+"title": "Лукман · Если ты гурман — выбирай «Лукман»!",
+"video": "Линейка продуктов из козьего и буйволиного молока. Логотип «Лукман».",
+"lens": "Пэкшот",
+"sound": "ДЖИНГЛ «Мм-м… Лук-ман! Если ты гурман — выбирай «Лукман»!»",
+"vo": "",
+"cut": "",
+"img": "F"
+}
+];
+const SCRIPT_B={"B1": ["ИНТ. ГОРОДСКАЯ КУХНЯ — 7:00", "Холодный синий свет. МАМА сонно открывает холодильник — изнутри тёплый золотой свет и продукты «Лукман»."], "B2": ["", "Рука берёт бутылку козьего йогурта. На этикетке — коза."], "B3": ["НАТ. ГОРНЫЙ СКЛОН — РАССВЕТ", "Коза с этикетки — живая, на зелёном склоне в дымке."], "B4": ["ИНТ. КУХНЯ", "ДОЧКА (8) делает глоток: «Мм!»"], "+B5": ["", "ПАПА зачерпывает мацони. Ложка стоит."], "+B6": ["НАТ. ГОРНАЯ РЕКА", "Буйволица выходит из реки, брызги в лучах."], "B7": ["ИНТ. КУХНЯ", "Папа пробует мацони: «Мм-м!» — нота ниже."], "+B8": ["", "БАБУШКА режет брынзу, СЫН тайком утаскивает кусочек: «Мм!»"], "+B9": ["", "Масло тает на горячем хлебе."], "B10": ["", "Вся семья за столом хором тянет «Мм-м-м…». Свет на кухне становится тёплым, «фермерским»."], "+B11": ["НАТ. ФЕРМА ЛУКМАНА", "ЛУКМАН (45) поднимает банку мацони и подмигивает нам."], "+B12": ["ИНТ. КУХНЯ", "Дочка с йогуртовыми «усами» смеётся, папа вытирает ей нос."], "F": ["ПЭКШОТ", "Линейка «Лукман», через окно — горы. Звучит джингл."]};
+const META={A:{name:"«Кормилец»",idea:"Лукман — хозяин семейной фермы в горах и глава большой семьи. Утром он доит коз и буйволиц, а через пару часов это молоко уже на семейном столе на веранде с видом на горы. От фермы к столу, без посредников: своё сырьё, своя семья. Тёплый золотой рассвет, три поколения за одним столом.",shots:SHOTS_A,script:SCRIPT_A},B:{name:"«Мм-м!»",idea:"Обычная городская семья, суетливое утро. Каждый, кто пробует «Лукман», издаёт своё «мм», и на мгновение мы видим, откуда этот вкус: горный склон, коза, буйволица в реке. Звуки «мм» складываются в джингл, и к финалу вся семья поёт его хором. Ферма приходит в город через вкус.",shots:SHOTS_B,script:SCRIPT_B}};
+
+let VER="A",SHOTS=SHOTS_A,SCRIPT=SCRIPT_A;
+const state={v:"30",f:"all",q:"",arrows:true};
+let hid={};
+let done={};
+try{done=JSON.parse(localStorage.getItem("gk-done")||"{}")}catch(e){done={}}
+try{const s=JSON.parse(localStorage.getItem("gk-view")||"{}");if(s.v)state.v=s.v;if(s.f)state.f=s.f}catch(e){}
+const fmt=t=>{const m=Math.floor(t/60),s=t-m*60;return m+":"+s.toFixed(1).padStart(4,"0")};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function timeline(){
+  const list=SHOTS.filter(s=>state.v==="30"||s.spine);let t=0;
+  return list.map(s=>{const d=state.v==="30"&&s.dur30?s.dur30:s.dur;const o={...s,start:t,end:t+d,d};t+=d;return o});
+}
+
+/* arrows svg: viewBox 160x90 */
+function arrowSVG(s){
+  const X=v=>v*1.6,Y=v=>v*.9;let out=`<defs>
+    <marker id="ho" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--arrow-obj)"/></marker>
+    <marker id="hc" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--arrow-cam)"/></marker></defs>`;
+  const line=(x1,y1,x2,y2,c,m,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.6" stroke-linecap="round" ${dash?'stroke-dasharray="3 2"':""} marker-end="url(#${m})"/>`;
+  const label=(x,y,t,c,cls="")=>t?`<text class="${cls}" x="${x}" y="${y}" fill="${c}" font-size="4.2" font-family="JetBrains Mono,monospace" font-weight="600" paint-order="stroke" stroke="rgba(0,0,0,.75)" stroke-width="1.2">${esc(t)}</text>`:"";
+  const C="var(--arrow-cam)",O="var(--arrow-obj)";
+  switch(s.cam){
+    case "push": [[14,12,30,24],[146,12,130,24],[14,78,30,66],[146,78,130,66]].forEach(a=>out+=line(...a,C,"hc",1));break;
+    case "pull": [[30,24,14,12],[130,24,146,12],[30,66,14,78],[130,66,146,78]].forEach(a=>out+=line(...a,C,"hc",1));break;
+    case "panR": out+=line(40,84,120,84,C,"hc",1);break;
+    case "panL": out+=line(120,84,40,84,C,"hc",1);break;
+    case "tiltU": out+=line(152,70,152,20,C,"hc",1);break;
+    case "tiltD": out+=line(152,20,152,70,C,"hc",1);break;
+    case "drone": out+=`<path d="M128 14 A16 16 0 0 1 146 30" fill="none" stroke="${C}" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#hc)"/>`;break;
+  }
+  out+=label(4,8,"КАМЕРА: "+CAM_NAME[s.cam],C,"camlabel");
+  (s.arrows||[]).forEach(a=>{if(a[0]===a[2]&&a[1]===a[3])return;out+=line(X(a[0]),Y(a[1]),X(a[2]),Y(a[3]),O,"ho");
+    const lx=Math.min(X(a[2])+2,120),ly=Math.max(Y(a[3])-2,14);out+=label(lx,ly,a[4],O)});
+  return out;
+}
+/* camera transform for progress p 0..1 */
+function camTransform(cam,p){
+  const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+  switch(cam){
+    case "push":return `scale(${1+.14*e})`;
+    case "pull":return `scale(${1.14-.14*e})`;
+    case "panR":return `scale(1.12) translateX(${4-8*e}%)`;
+    case "panL":return `scale(1.12) translateX(${-4+8*e}%)`;
+    case "tiltU":return `scale(1.12) translateY(${-4+8*e}%)`;
+    case "tiltD":return `scale(1.12) translateY(${4-8*e}%)`;
+    case "drone":return `scale(${1.1+.04*e}) rotate(${3*e}deg)`;
+    default:return `scale(${1+.02*e})`;
+  }
+}
+
+function field(cls,label,val){return val?`<div class="f ${cls}"><dt>${label}</dt><dd>${esc(val)}</dd></div>`:""}
+function render(){
+  const tl=timeline();
+  document.getElementById("m-dur").textContent=state.v==="30"?"0:30":"0:15";
+  document.getElementById("m-scenes").textContent=tl.length;
+  const q=state.q.trim().toLowerCase();
+  const vis=tl.filter(s=>(state.f==="all"||s.type===state.f)&&(!q||[s.id,s.loc,s.vo,s.video,s.move,s.lens,s.sound,s.title,s.cut].join(" ").toLowerCase().includes(q)));
+  document.getElementById("list").innerHTML=`<div class="count">Блоков: ${vis.length}</div>`+(vis.length?vis.map(s=>{
+    const isDone=!!done[VER+s.id];
+    return `<article class="card${s.spine?"":" insert"}${isDone?" done":""}" data-id="${s.id}">
+      <div class="chead">
+        <span class="num">${s.id}</span>
+        ${isDone?'<span class="tag done">✓ Снято</span>':""}
+        <span class="tc-badge">${fmt(s.start)}–${fmt(s.end)}</span>
+        <span class="tag ${s.type}">${s.type==="ai"?"ИИ · Seedance":"Съёмка"}</span>
+        ${s.spine?"":'<span class="tag ins">вставка 30 с</span>'}${s.clip?'<span class="tag vid">▶ видео готово</span>':""}
+        <span class="dur">${s.d.toFixed(1)} с</span>
+        <span class="sp"></span>
+        <button class="icon-btn arr" aria-pressed="${!hid[s.id]}" title="Показать или скрыть стрелки на этом кадре" aria-label="Стрелки на кадре ${s.id}">↗ ${state.arrows&&!hid[s.id]?"вкл":"выкл"}</button>
+        <button class="icon-btn jump" title="Смотреть в аниматике" aria-label="Смотреть ${s.id} в аниматике">▶</button>
+        <button class="icon-btn chk" aria-pressed="${isDone}" aria-label="Отметить ${s.id} как снятый" title="Отметить как снятый">✓</button>
+      </div>
+      <div class="cbody">
+        <figure>${s.clip?(state.v==="30"?`<video src="video/${s.clip}.mp4" poster="img/${s.img}.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Видео Seedance, кадр ${s.id}"></video><a class="vlink" href="video/${s.clip}.mp4" target="_blank" rel="noopener">▶ 8 с со звуком</a>`:`<video src="video/${s.vid15}_sound.mp4" poster="img/${s.img}.jpg" muted loop autoplay playsinline preload="metadata" aria-label="Нарезка 15 с, кадр ${s.id}"></video><a class="vlink" href="video/${s.vid15}_sound.mp4" target="_blank" rel="noopener">▶ нарезка 2,8 с со звуком</a>`):`<img loading="lazy" src="img/${s.img}.jpg" alt="Кадр ${s.id}">`}${!s.clip&&state.arrows&&!hid[s.id]?`<svg viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">${arrowSVG(s)}</svg>`:""}</figure>
+        <dl class="fields">
+          ${field("","Локация",s.loc)}
+          ${field("vo","Голос",s.vo)}
+          ${field("","Видеоряд",s.video)}
+          ${field("move","Движение",s.move)}
+          ${field("","Камера",s.lens)}
+          ${field("","Звук",s.sound)}
+          ${field("title","Титр",s.title)}
+          ${field("","Стык",s.cut)}
+          ${field("","Монтаж",s.edit)}
+        </dl>
+      </div></article>`}).join(""):'<div class="empty">Ничего не нашлось. Попробуйте другое слово.</div>');
+  const total=tl.length,dn=tl.filter(s=>done[VER+s.id]).length;
+  document.getElementById("p-done").textContent=dn;
+  document.getElementById("p-total").textContent=total;
+  document.getElementById("p-bar").style.width=(total?dn/total*100:0)+"%";
+  document.getElementById("tc-body").innerHTML=tl.map(s=>`<tr><td><b>${s.id}</b></td><td style="font-family:var(--f-mono);white-space:nowrap">${fmt(s.start)}–${fmt(s.end)}</td><td>${s.type==="ai"?"ИИ":"Съёмка"}</td><td>${CAM_NAME[s.cam]}</td><td><i>${esc(s.vo||"—")}</i></td></tr>`).join("");
+  /* screenplay */
+  document.getElementById("script-ver").textContent=state.v==="30"?"версия 30 с":"версия 15 с";
+  document.getElementById("screen").innerHTML=tl.map(s=>{const [h,txt]=SCRIPT[s.id];
+    return `<div class="${s.spine?"":"ins"}">${h?`<div class="scene">${esc(h)}</div>`:""}${s.spine?"":`<div class="ins-note">вставка ${s.id}, только в 30 с</div>`}<p>${esc(txt)}</p>${s.vo?`<div class="vo"><b>ГОЛОС ЗА КАДРОМ</b>${esc(s.vo)}</div>`:""}</div>`}).join("")+
+    `<p style="margin-top:20px;color:var(--muted);font-size:13px">Финал обеих версий — джингл 5 с: «Мм-м… Лук-ман! Если ты гурман — выбирай «Лукман»!»</p>`;
+  ["v15","v30"].forEach(id=>document.getElementById(id).setAttribute("aria-pressed",state.v===id.slice(1)));
+  document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.f));
+  try{localStorage.setItem("gk-view",JSON.stringify({v:state.v,f:state.f}))}catch(e){}
+  buildStrip();
+}
+
+/* ---- animatic player ---- */
+const P={t:0,playing:false,last:0,cur:null};
+const $=id=>document.getElementById(id);
+function buildStrip(){
+  const tl=timeline();
+  $("strip").innerHTML=tl.map(s=>`<button class="${s.type}" style="--d:${s.d}" data-id="${s.id}" title="${s.id} · ${fmt(s.start)}">${s.id}</button>`).join("");
+  P.t=Math.min(P.t,tl.at(-1).end-.001);drawFrame();
+}
+function drawFrame(){
+  const tl=timeline(),total=tl.at(-1).end;
+  const s=tl.find(x=>P.t<x.end)||tl.at(-1);const p=Math.min(1,Math.max(0,(P.t-s.start)/s.d));
+  if(P.cur!==s.id){$("st-img").src=`img/${s.img}.jpg`;$("st-arrows").innerHTML=arrowSVG(s);P.cur=s.id;
+    $("st-id").textContent=s.id;$("st-type").textContent=s.type==="ai"?"ИИ":"СЪЁМКА";$("st-type").className="tag "+s.type;
+    $("st-move").textContent="· "+CAM_NAME[s.cam];$("st-sub").textContent=s.vo||"";
+    document.querySelectorAll("#strip button").forEach(b=>b.classList.toggle("cur",b.dataset.id===s.id));}
+  const V=$("st-vid"),hasV=!!s.vid15;
+  if(hasV){const src="video/"+(state.v==="30"?s.vid30:s.vid15)+".mp4";if(V.getAttribute("src")!==src){V.setAttribute("src",src);V.load()}}
+  V.style.display=hasV?"block":"none";$("st-img").style.visibility=hasV?"hidden":"";
+  if(hasV){const vt=P.t-s.start;
+    if(P.playing){if(V.paused){V.currentTime=vt;V.play().catch(()=>{})}else if(Math.abs(V.currentTime-vt)>.15)V.currentTime=vt}
+    else{if(!V.paused)V.pause();if(Math.abs(V.currentTime-vt)>.02)V.currentTime=vt}}
+  else if(!V.paused)V.pause();
+  $("st-arrows").style.display=state.arrows&&!hasV?"":"none";
+  $("st-img").style.transform=camTransform(s.cam,p);
+  $("st-tc").textContent=fmt(P.t);$("st-time").textContent=fmt(P.t)+" / "+fmt(total);
+}
+function tick(now){
+  if(!P.playing)return;const dt=(now-P.last)/1000;P.last=now;P.t+=dt;
+  const total=timeline().at(-1).end;
+  if(P.t>=total){P.t=total-.001;P.playing=false;$("play").textContent="▶ Смотреть";}
+  drawFrame();if(P.playing)requestAnimationFrame(tick);
+}
+function play(){const total=timeline().at(-1).end;if(P.t>=total-.01)P.t=0;P.playing=true;P.last=performance.now();$("play").textContent="❚❚ Пауза";requestAnimationFrame(tick)}
+function pause(){P.playing=false;$("play").textContent="▶ Смотреть"}
+$("play").onclick=()=>P.playing?pause():play();
+$("restart").onclick=()=>{P.t=0;P.cur=null;drawFrame();play()};
+function setArrows(on){state.arrows=on;hid={};["tog-arrows","tog-arrows-all"].forEach(id=>{$(id).setAttribute("aria-pressed",on)});$("tog-arrows").textContent="Стрелки: "+(on?"вкл":"выкл");$("tog-arrows-all").textContent="↗ Стрелки: "+(on?"вкл":"выкл");render();drawFrame()}
+$("tog-arrows").onclick=()=>setArrows(!state.arrows);
+$("tog-arrows-all").onclick=()=>setArrows(!state.arrows);
+$("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=timeline().find(x=>x.id===b.dataset.id);P.t=s.start;P.cur=null;drawFrame()});
+
+$("v15").onclick=()=>{state.v="15";P.t=0;P.cur=null;pause();render()};
+$("v30").onclick=()=>{state.v="30";P.t=0;P.cur=null;pause();render()};
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{state.f=b.dataset.f;render()});
+$("q").addEventListener("input",e=>{state.q=e.target.value;render()});
+$("list").addEventListener("click",e=>{
+  const card=e.target.closest(".card");if(!card)return;const id=card.dataset.id;
+  if(e.target.closest(".chk")){done[VER+id]=!done[VER+id];try{localStorage.setItem("gk-done",JSON.stringify(done))}catch(err){}render();return}
+  if(e.target.closest(".arr")){if(!state.arrows){state.arrows=true;hid=Object.fromEntries(SHOTS.map(x=>[x.id,true]));$("tog-arrows-all").textContent="↗ Стрелки: вкл";$("tog-arrows-all").setAttribute("aria-pressed",true)}hid[id]=!hid[id];render();return}
+  if(e.target.closest(".jump")){const s=timeline().find(x=>x.id===id);P.t=s.start;P.cur=null;drawFrame();$("stage").scrollIntoView({behavior:"smooth",block:"center"});play()}
+});
+[["b-intro","p-intro"],["b-hero","p-hero"],["b-timing","p-timing"]].forEach(([b,p])=>{
+  const btn=$(b),pan=$(p);btn.onclick=()=>{const open=pan.hidden;pan.hidden=!open;btn.setAttribute("aria-expanded",open)};
+});
+function setVer(v,push){if(!META[v])v="A";VER=v;SHOTS=META[v].shots;SCRIPT=META[v].script;hid={};
+  $("h-name").textContent=META[v].name;$("idea").textContent=META[v].idea;
+  document.querySelectorAll("[data-ver]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ver===v));
+  const d15=document.getElementById("dl15"),d30=document.getElementById("dl30");
+  
+  if(push){try{history.replaceState(null,"","#"+v.toLowerCase())}catch(e){}}
+  P.t=0;P.cur=null;pause();render()}
+document.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>setVer(b.dataset.ver,true));
+setVer((location.hash||"").replace("#","").toUpperCase()==="B"?"B":"A",false);
+</script>
+</body>
+</html>
