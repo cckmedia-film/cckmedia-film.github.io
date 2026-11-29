@@ -195,6 +195,11 @@ footer{color:var(--muted);font-size:13px;padding-block:0 40px}
 .jingle .jn{font-size:clamp(22px,4.4vw,30px);font-weight:900;color:var(--violet);line-height:1.25;min-width:1.6em}
 .jingle .jv .jt{margin:0 0 6px}
 .jingle .jv .jg{display:block;text-align:left}
+.ai-note{max-width:720px;margin:14px auto 0;padding:10px 14px;border-radius:12px;border:1px dashed var(--violet);font-size:14px;color:var(--fg);text-align:center}
+figure img,#st-img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:9999;background:rgba(8,6,4,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:12px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#lb span{position:absolute;top:10px;right:16px;color:#fff;font:14px/1 var(--f-body,sans-serif);opacity:.7}
 </style>
 </head>
 <body>
@@ -208,7 +213,8 @@ footer{color:var(--muted);font-size:13px;padding-block:0 40px}
     <button data-ver="A" aria-pressed="true"><b>Вариант A · «Всей семьёй»</b><span>Пастбища и стадо → у каждого в семье свой продукт за общим столом</span></button>
     <button data-ver="B" aria-pressed="false"><b>Вариант B · «Мм-м!»</b><span>Городская семья: каждое «мм» переносит на ферму и складывается в джингл</span></button>
   </div>
-  <p class="lead">Два варианта на выбор. Основная версия 30 секунд, адаптация 15 секунд — это те же кадры без вставок, без перестановок. В конце каждого варианта джингл на 5 секунд. Сначала прочитайте сценарий, дальше идут кадры с описаниями, в конце — аниматик.</p>
+  <p class="lead">Два варианта на выбор. Основная версия 30 секунд, адаптация 15 секунд — это те же кадры без вставок, без перестановок. В конце каждого варианта джингл на 5 секунд. Сначала прочитайте сценарий, дальше идут кадры с описаниями. Нажмите на кадр, чтобы рассмотреть его крупно.</p>
+  <div class="ai-note"><b>Весь ролик — ИИ.</b> Реальной съёмки нет: люди, продукты, животные и ферма создаются нейросетями (Nano Banana Pro, Seedance) по фото продукции и ферм «Лукмана».</div>
   <div class="jingle">
     <div class="jh">ДЖИНГЛ</div>
     <div class="jl">5 секунд · звучит в финале под логотипом · три варианта на выбор</div>
@@ -245,10 +251,11 @@ footer{color:var(--muted);font-size:13px;padding-block:0 40px}
       <li>Продукт крупно на первом плане, люди за ним; макро струй, ложка в мацони, сливочная серединка бурраты.</li>
       <li>Живые «соседские» лица, смех, семья за столом сверху — как в «Алексеевском» и «Селе Зелёном».</li>
     </ul>
-    <h3>Съёмка и ИИ</h3>
+    <h3>Производство — полностью ИИ</h3>
     <ul>
-      <li><b>Съёмка</b> — люди, продукт, кухня и веранда.</li>
-      <li><b>ИИ (Seedance)</b> — пастбища с высоты, козы и буйволицы, пэкшот. Можно заменить съёмкой на фермах «Лукмана» (Надеждинский и Александровский комплексы).</li>
+      <li><b>Реальной съёмки нет.</b> Весь ролик создаётся нейросетями: кадры — Nano Banana Pro, движение — Seedance.</li>
+      <li>Люди — одна постоянная ИИ-семья (одни и те же лица во всех кадрах).</li>
+      <li>Продукты и упаковка — по фото каталога «Лукман» и LITALY; буйволы, козы и ферма — по фото с ферм «Лукмана».</li>
     </ul>
   </section>
   <section class="panel" id="p-hero" hidden>
@@ -297,7 +304,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 40px}
         <button id="v30" aria-pressed="true">30 сек · основная</button>
         <button id="v15" aria-pressed="false">15 сек · адаптация</button>
       </div>
-      <div class="seg" role="group" aria-label="Тип кадров">
+      <div class="seg" role="group" aria-label="Тип кадров" hidden>
         <button data-f="all" aria-pressed="true">Все</button>
         <button data-f="live" aria-pressed="false">Съёмка</button>
         <button data-f="ai" aria-pressed="false">ИИ</button>
@@ -336,9 +343,9 @@ footer{color:var(--muted);font-size:13px;padding-block:0 40px}
     <span class="time" id="st-time">0:00.0 / 0:15.0</span>
   </div>
   <div class="strip" id="strip" aria-label="Кадры по времени"></div>
-  <div class="legend"><span style="--c:var(--arrow-obj)">движение объекта</span><span class="cam">движение камеры</span><span style="--c:var(--ai)">ИИ</span><span style="--c:var(--live)">съёмка</span></div>
+  <div class="legend"><span style="--c:var(--arrow-obj)">движение объекта</span><span class="cam">движение камеры</span><span style="--c:var(--ai)">ИИ</span></div>
 </section>
-<footer class="wrap">CCK Media · cckmedia-film.github.io<br>Кадры раскадровки — Nano Banana Pro (Syntx), 16:9. Это эскизы для согласования: лица, одежда и упаковка уточняются на съёмке.</footer>
+<footer class="wrap">CCK Media · cckmedia-film.github.io<br>Весь ролик — ИИ, реальной съёмки нет. Кадры раскадровки — Nano Banana Pro, 16:9. Это эскизы для согласования: лица, одежда и упаковка уточняются на съёмке.</footer>
 
 <script>
 /* cam: push | pull | panR | panL | tiltU | tiltD | drone | static
@@ -420,7 +427,7 @@ const SHOTS_A=[
 "id": "+A4",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Сад, семейный стол",
 "cam": "tiltD",
 "move": "Робо-рука сверху. Ягода клубники падает в густой козий йогурт, по поверхности расходится белая «корона».",
@@ -444,7 +451,7 @@ const SHOTS_A=[
 "id": "A5",
 "spine": true,
 "dur": 1.2,
-"type": "live",
+"type": "ai",
 "loc": "Сад, семейный стол",
 "cam": "push",
 "move": "Уровень стола, йогурт на переднем плане. Дочка (6) пьёт и отрывается от стакана с белыми «усами».",
@@ -468,7 +475,7 @@ const SHOTS_A=[
 "id": "A6",
 "spine": true,
 "dur": 1.5,
-"type": "live",
+"type": "ai",
 "loc": "Сад, семейный стол",
 "cam": "push",
 "move": "Медленный наезд. Мама разрывает буррату над салатом из томатов, сливочная серединка растекается.",
@@ -492,7 +499,7 @@ const SHOTS_A=[
 "id": "+A7",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Сад, семейный стол",
 "cam": "tiltD",
 "move": "Робо-рука сверху. Ложка стоит в густом мацони, по ней стекает мёд.",
@@ -516,7 +523,7 @@ const SHOTS_A=[
 "id": "A8",
 "spine": true,
 "dur": 1.3,
-"type": "live",
+"type": "ai",
 "loc": "Сад, семейный стол",
 "cam": "push",
 "move": "Медленный наезд. Папа пробует мацони и закрывает глаза от удовольствия.",
@@ -540,7 +547,7 @@ const SHOTS_A=[
 "id": "+A9",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Сад, семейный стол",
 "cam": "static",
 "move": "Рапид. Бабушка кладёт масло на горячую лепёшку, оно тает; рядом тонкие ломтики качокавалло.",
@@ -564,7 +571,7 @@ const SHOTS_A=[
 "id": "+A10",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Сад",
 "cam": "static",
 "move": "Статика, двойной план. Дедушка наливает внуку (10) стакан козьего молока, тот выпивает и в шутку показывает бицепс.",
@@ -595,7 +602,7 @@ const SHOTS_A=[
 "id": "A11",
 "spine": true,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Сад южного дома",
 "cam": "drone",
 "move": "Сверху, медленный поворот над длинным столом. Продукты передают из рук в руки по кругу.",
@@ -626,7 +633,7 @@ const SHOTS_A=[
 "id": "+A12",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Сад",
 "cam": "panR",
 "move": "Полукруг вокруг стола. Вся семья поднимает стаканы с молоком и йогуртом.",
@@ -673,7 +680,7 @@ const SHOTS_B=[
 "id": "B1",
 "spine": true,
 "dur": 2.0,
-"type": "live",
+"type": "ai",
 "loc": "Городская кухня, 7:00",
 "cam": "pull",
 "move": "Камера изнутри холодильника. Мама открывает дверцу: кухня в холодном синем свете, изнутри льётся тёплый золотой.",
@@ -697,7 +704,7 @@ const SHOTS_B=[
 "id": "B2",
 "spine": true,
 "dur": 1.0,
-"type": "live",
+"type": "ai",
 "loc": "Кухня",
 "cam": "static",
 "move": "Макро. Рука берёт бутылку козьего молока «Лукман», на зелёной этикетке белая коза.",
@@ -745,7 +752,7 @@ const SHOTS_B=[
 "id": "B4",
 "spine": true,
 "dur": 1.2,
-"type": "live",
+"type": "ai",
 "loc": "Кухня",
 "cam": "push",
 "move": "Уровень стола. Дочка пьёт козье молоко прямо из открытой бутылки: «Мм!», белые «усы».",
@@ -769,7 +776,7 @@ const SHOTS_B=[
 "id": "+B5",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Кухня",
 "cam": "tiltD",
 "move": "Робо-рука сверху. Папа зачерпывает густое мацони, ложка стоит.",
@@ -817,7 +824,7 @@ const SHOTS_B=[
 "id": "B7",
 "spine": true,
 "dur": 1.2,
-"type": "live",
+"type": "ai",
 "loc": "Кухня",
 "cam": "push",
 "move": "Медленный наезд. Папа пробует мацони, закрывает глаза: «Мм-м!».",
@@ -841,7 +848,7 @@ const SHOTS_B=[
 "id": "+B8",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Кухня",
 "cam": "static",
 "move": "Двойной план. Бабушка нарезает моцареллу, внук тайком утаскивает кусочек: «Мм!».",
@@ -865,7 +872,7 @@ const SHOTS_B=[
 "id": "+B9",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Кухня",
 "cam": "static",
 "move": "Рапид. Масло «Лукман» тает на горячем тосте, контровой свет.",
@@ -889,7 +896,7 @@ const SHOTS_B=[
 "id": "B10",
 "spine": true,
 "dur": 2.6,
-"type": "live",
+"type": "ai",
 "loc": "Кухня в тёплом «фермерском» свете",
 "cam": "drone",
 "move": "Сверху, лёгкий поворот. Семья хором тянет «Мм-м-м…», холодный свет кухни становится тёплым.",
@@ -920,7 +927,7 @@ const SHOTS_B=[
 "id": "+B11",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Кухня",
 "cam": "push",
 "move": "Медленный наезд. Мама разрывает буррату над салатом, сливочная серединка растекается, мама улыбается.",
@@ -944,7 +951,7 @@ const SHOTS_B=[
 "id": "+B12",
 "spine": false,
 "dur": 2.5,
-"type": "live",
+"type": "ai",
 "loc": "Кухня",
 "cam": "static",
 "move": "Ручная камера. Дочка с йогуртовыми «усами» смеётся, папа вытирает ей нос салфеткой.",
@@ -990,7 +997,7 @@ const state={v:"30",f:"all",q:"",arrows:true};
 let hid={};
 let done={};
 try{done=JSON.parse(localStorage.getItem("gk-done")||"{}")}catch(e){done={}}
-try{const s=JSON.parse(localStorage.getItem("gk-view")||"{}");if(s.v)state.v=s.v;if(s.f)state.f=s.f}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("lukman-view")||"{}");if(s.v)state.v=s.v;}catch(e){}
 const fmt=t=>{const m=Math.floor(t/60),s=t-m*60;return m+":"+s.toFixed(1).padStart(4,"0")};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function timeline(){
@@ -1083,7 +1090,7 @@ function render(){
     `<p style="margin-top:20px;color:var(--muted);font-size:13px">Финал — джингл 5 с. A: «Продукты разные — а польза одна. Лук-ман!» B: «Мм-м… Продукты разные — мм-м… а польза одна! Лук-ман!»</p>`;
   ["v15","v30"].forEach(id=>document.getElementById(id).setAttribute("aria-pressed",state.v===id.slice(1)));
   document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.f));
-  try{localStorage.setItem("gk-view",JSON.stringify({v:state.v,f:state.f}))}catch(e){}
+  try{localStorage.setItem("lukman-view",JSON.stringify({v:state.v,f:state.f}))}catch(e){}
   buildStrip();
 }
 
@@ -1151,5 +1158,7 @@ function setVer(v,push){if(!META[v])v="A";VER=v;SHOTS=META[v].shots;SCRIPT=META[
 document.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>setVer(b.dataset.ver,true));
 setVer((location.hash||"").replace("#","").toUpperCase()==="B"?"B":"A",false);
 </script>
+<div id="lb" role="dialog" aria-label="Кадр крупно"><img alt=""><span>нажмите, чтобы закрыть</span></div>
+<script>(()=>{const lb=document.getElementById("lb"),im=lb.querySelector("img");document.addEventListener("click",e=>{if(e.target.closest("button,a,video"))return;const f=e.target.closest("figure");const src=f?f.querySelector("img"):(e.target.id==="st-img"?e.target:null);if(!src||lb.classList.contains("on"))return;im.src=src.currentSrc||src.src;lb.classList.add("on");e.stopPropagation();},true);lb.addEventListener("click",()=>lb.classList.remove("on"));document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});})();</script>
 </body>
 </html>
