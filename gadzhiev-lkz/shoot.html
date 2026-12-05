@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Съёмка в клинике</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#14161a;--mute:#6b7280;--line:#e3e5e9;--live:#0f7f5a;--live-soft:#e2f5ee;--acc:#4b2fb3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1114;--card:#191c21;--ink:#eef0f3;--mute:#9aa1ab;--line:#2a2e35;--live:#3fd6a0;--live-soft:#12322a;--acc:#a28bff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+h1{font-size:19px;margin:0 0 2px}
+.sub{color:var(--mute);font-size:13px}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--live);transition:width .25s}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--mute)}
+.row button{border:0;background:none;color:var(--mute);font:inherit;text-decoration:underline;padding:4px 0}
+main{padding:12px 16px 40px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;transition:opacity .2s}
+.card.done{opacity:.55}
+.card.done .pic{filter:grayscale(.7)}
+.pic{display:block;width:100%;background:#000;max-height:62vh;object-fit:contain}
+.pic.tall{max-height:70vh}
+.body{padding:12px 14px 14px}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{font-weight:700;font-size:20px}
+.id{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--live-soft);color:var(--live);font-weight:600}
+.dur{margin-left:auto;font-size:13px;color:var(--mute)}
+.what{font-size:17px;font-weight:600;margin:8px 0 6px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0}
+.tip{margin-top:8px;font-size:13.5px;padding:8px 10px;border-radius:8px;background:var(--live-soft)}
+.btn{margin-top:12px;width:100%;padding:14px;border-radius:12px;border:2px solid var(--live);background:transparent;color:var(--live);font:600 17px/1 inherit;font-family:inherit}
+.card.done .btn{background:var(--live);color:#fff}
+.group{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 2px 8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Съёмка в клинике — вариант B «Жест»</h1>
+  <div class="sub">Кадры по порядку монтажа. Нажми «Снято», когда кадр готов.</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="row"><span id="cnt"></span><button id="reset">сбросить отметки</button></div>
+</header>
+<main id="list"></main>
+<script>
+const SHOTS=[
+ {n:1,id:"C1",img:"S4",dur:"1,0–1,2 с",what:"Общий кабинета, врач поворачивается",
+  loc:"Кабинет диагностики",lens:"Общий, гимбал",cam:"Проезд вправо",act:"Врач поворачивается к пациенту. Светлый кабинет, новое оборудование.",
+  tip:"Снять с хвостами статики 1–2 с в начале и в конце проезда."},
+ {n:2,id:"+f",img:"pF",dur:"1,2 с (только 30 с)",what:"Операционная, проезд вдоль оборудования",
+  loc:"Операционная",lens:"Гимбал",cam:"Медленный проезд вправо",act:"Новое оборудование, без самой операции.",
+  tip:"Без пациента на столе и без крови. Гул техники записать отдельно."},
+ {n:3,id:"C2·1",img:"S5a",tall:1,dur:"0,4 с",what:"Деталь: линза прибора",
+  loc:"Кабинет диагностики",lens:"Макро",cam:"Лёгкий наезд",act:"Объектив прибора крупно, блик на стекле.",
+  tip:"Кадрировать так, чтобы линза по форме совпала со зрачком следующего кадра (стык линза → зрачок)."},
+ {n:4,id:"C2·2",img:"S5b",tall:1,dur:"0,4 с",what:"Деталь: зрачок героя",
+  loc:"Кабинет диагностики",lens:"Макро",cam:"Лёгкий наезд",act:"Глаз Артёма крупно, зрачок в центре.",
+  tip:"Зрачок в той же точке кадра, что и линза в кадре 3."},
+ {n:5,id:"C2·3",img:"S5c",tall:1,dur:"0,4 с",what:"Деталь: рука врача, карта глаза",
+  loc:"Кабинет диагностики",lens:"Макро / крупный",cam:"Лёгкий наезд",act:"Рука в перчатке на джойстике прибора, на мониторе карта глаза.",
+  tip:"Записать щелчки аппаратуры."},
+ {n:6,id:"+g",img:"pG",dur:"1,2 с (только 30 с)",what:"Врач показывает карту глаза Артёму",
+  loc:"Кабинет",lens:"Средний через плечо",cam:"Статика",act:"Врач жестом показывает на экран, Артём (в очках) смотрит.",
+  tip:"Жест врача к экрану читается справа налево."},
+ {n:7,id:"C3",img:"S7",dur:"1,6–2,0 с",what:"Последний жест: рука к переносице, очков нет",
+  loc:"Кабинет",lens:"Крупный, статика",cam:"Полная статика",act:"Артём без очков тянется поправить их, очков нет, лёгкая улыбка.",
+  tip:"Главный кадр ролика. Несколько дублей с разной улыбкой, хвосты статики."}
+];
+const KEY="gadzhiev-shoot-v1";
+let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+const list=document.getElementById("list");
+function render(){
+  list.innerHTML="";
+  SHOTS.forEach(s=>{
+    const c=document.createElement("section");c.className="card"+(done[s.id]?" done":"");
+    c.innerHTML=`<img class="pic${s.tall?" tall":""}" src="img/${s.img}.jpg" alt="">
+    <div class="body"><div class="top"><span class="num">${s.n}</span><span class="id">${s.id}</span><span class="dur">${s.dur}</span></div>
+    <div class="what">${s.what}</div>
+    <dl><dt>Где</dt><dd>${s.loc}</dd><dt>Крупность</dt><dd>${s.lens}</dd><dt>Камера</dt><dd>${s.cam}</dd><dt>Действие</dt><dd>${s.act}</dd></dl>
+    <div class="tip">${s.tip}</div>
+    <button class="btn">${done[s.id]?"✓ Снято":"Снято"}</button></div>`;
+    c.querySelector(".btn").onclick=()=>{done[s.id]=!done[s.id];save();render()};
+    list.appendChild(c);
+  });
+  const k=SHOTS.filter(s=>done[s.id]).length;
+  document.getElementById("cnt").textContent=`Снято ${k} из ${SHOTS.length}`;
+  document.getElementById("bar").style.width=(k/SHOTS.length*100)+"%";
+}
+document.getElementById("reset").onclick=()=>{if(confirm("Сбросить все отметки?")){done={};save();render()}};
+render();
+</script>
+</body>
+</html>
